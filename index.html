@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karina Zarza - Reiki Usui | Sanación Energética</title>
+    <style>
+        /* Estilos Globales - Colores Armoniosos */
+        :root {
+            --verde-oscuro: #2d5a4d;
+            --verde-medio: #4a8c78;
+            --lila: #9a7aa0;
+            --beige: #f5f0e6;
+            --gris-oscuro: #4a5568;
+            --blanco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--gris-oscuro);
+            background-color: var(--beige);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--lila);
+            color: var(--blanco);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #85698b;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--verde-oscuro);
+            font-size: 2.5em;
+        }
+
+        /* Header y Navegación */
+        header {
+            background: var(--verde-oscuro);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--blanco);
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--lila);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(45, 90, 77, 0.7), rgba(45, 90, 77, 0.7)), url('https://images.unsplash.com/photo-1545389336-386c2c919c23?ixlib=rb-4.0.3') center/cover;
+            color: var(--blanco);
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Servicios */
+        .servicios {
+            background: var(--blanco);
+            position: relative;
+        }
+
+        .servicios-bg {
+            background-image: url('https://images.unsplash.com/photo-1593811167562-9cef47bfb481?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .servicio-card {
+            background: var(--beige);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--verde-medio);
+            backdrop-filter: blur(5px);
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .servicio-icon {
+            font-size: 3em;
+            color: var(--verde-medio);
+            margin-bottom: 20px;
+        }
+
+        .servicio-card h3 {
+            color: var(--verde-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .precio {
+            color: var(--lila);
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 15px;
+        }
+
+        .modalidad {
+            color: var(--verde-oscuro);
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        /* Beneficios */
+        .beneficios {
+            background: var(--verde-medio);
+            color: var(--blanco);
+            position: relative;
+        }
+
+        .beneficios-bg {
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+        }
+
+        .beneficios h2 {
+            color: var(--blanco);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature i {
+            font-size: 2.5em;
+            color: var(--lila);
+            margin-bottom: 20px;
+        }
+
+        /* Sobre Mí */
+        .sobre-mi {
+            background: var(--blanco);
+            position: relative;
+        }
+
+        .sobre-mi-bg {
+            background-image: url('https://images.unsplash.com/photo-1518481852452-9415b262eba4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+        }
+
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .sobre-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            background: rgba(245, 240, 230, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Contacto */
+        .contacto {
+            background: var(--verde-oscuro);
+            color: var(--blanco);
+            position: relative;
+        }
+
+        .contacto-bg {
+            background-image: url('https://images.unsplash.com/photo-1433162653888-a571db5ccccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+        }
+
+        .contacto h2 {
+            color: var(--blanco);
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--lila);
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gris-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-bg {
+                opacity: 0.1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Karina Zarza</div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#sobre-mi">Sobre Mí</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Reiki Usui - Sanación Energética</h1>
+            <p>Armoniza tu cuerpo, mente y espíritu. Sesiones personalizadas de Reiki para tu bienestar integral.</p>
+            <a href="#contacto" class="btn">Reservar Sesión</a>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="servicios" id="servicios">
+        <div class="section-bg servicios-bg"></div>
+        <div class="container">
+            <h2>Mis Servicios</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Sesión Individual de Reiki</h3>
+                    <p>Sesión personalizada de 60 minutos para equilibrar tus centros energéticos y promover la sanación.</p>
+                    <div class="modalidad">Modalidad: Presencial o a distancia</div>
+                    <div class="precio">Precio: A convenir</div>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Iniciaciones Reiki Usui</h3>
+                    <p>Ceremonias de sintonización para los diferentes niveles del sistema Usui de Reiki.</p>
+                    <div class="modalidad">Modalidad: Presencial</div>
+                    <div class="precio">Precio: A convenir</div>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Talleres Grupales</h3>
+                    <p>Sesiones grupales y círculos de Reiki para compartir energía y experiencias.</p>
+                    <div class="modalidad">Modalidad: Presencial</div>
+                    <div class="precio">Precio: A convenir</div>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Reiki a Distancia</h3>
+                    <p>Sesiones energéticas a distancia, tan efectivas como las presenciales.</p>
+                    <div class="modalidad">Modalidad: A distancia</div>
+                    <div class="precio">Precio: A convenir</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="beneficios" id="beneficios">
+        <div class="section-bg beneficios-bg"></div>
+        <div class="container">
+            <h2>Beneficios del Reiki</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <h3>Reducción del Estrés</h3>
+                    <p>Promueve profunda relajación y calma mental.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-brain"></i>
+                    <h3>Claridad Mental</h3>
+                    <p>Ayuda a disipar confusiones y promueve enfoque.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-battery-full"></i>
+                    <h3>Energía Renovada</h3>
+                    <p>Recarga tu energía vital y mejora el bienestar.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Equilibrio Emocional</h3>
+                    <p>Armoniza emociones y promueve estabilidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section class="sobre-mi" id="sobre-mi">
+        <div class="section-bg sobre-mi-bg"></div>
+        <div class="container">
+            <h2>Sobre Mí</h2>
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <p>Hola, soy Karina Zarza, maestra certificada de Reiki Usui. Mi misión es guiarte en tu proceso de sanación energética y crecimiento personal.</p>
+                    <p>Con años de experiencia en la práctica y enseñanza del Reiki, me dedico a ayudar a las personas a reconectar con su esencia y encontrar balance en sus vidas.</p>
+                    <p>Creo en el poder transformador de la energía Reiki y en su capacidad para sanar a todos los niveles: físico, emocional, mental y espiritual.</p>
+                </div>
+                <div class="sobre-text">
+                    <p><strong>Formación:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Terapeuta tercer nivel</li>
+                        <li>Especialización en sanación emocional</li>
+                        <li>Terapeuta holística certificada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contacto" id="contacto">
+        <div class="section-bg contacto-bg"></div>
+        <div class="container">
+            <h2>Contacto</h2>
+            <div class="contacto-grid">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <p><i class="fas fa-phone"></i> +54 11 6858-9546</p>
+                    <p><i class="fas fa-envelope"></i> kari.zarza@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 24 de octubre 940, Ituzaingó Sur<br>Buenos Aires, Argentina</p>
+                    <p><i class="fas fa-clock"></i> Horario: A convenir</p>
+                    <p><i class="fas fa-calendar"></i> Reserva previa cita</p>
+                    <p><i class="fas fa-comments"></i> Consultas por precios y disponibilidad</p>
+                </div>
+                <div class="contact-form">
+                    <form id="formContacto">
+                        <input type="text" placeholder="Nombre completo" required>
+                        <input type="email" placeholder="Correo electrónico" required>
+                        <input type="tel" placeholder="Teléfono">
+                        <select required>
+                            <option value="">Servicio de interés</option>
+                            <option value="sesion">Sesión Individual</option>
+                            <option value="iniciacion">Iniciación Reiki</option>
+                            <option value="taller">Taller Grupal</option>
+                            <option value="distancia">Reiki a Distancia</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                        <textarea placeholder="Mensaje o motivo de consulta" required></textarea>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Karina Zarza - Reiki Usui. Todos los derechos reservados.</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Sanación energética para tu bienestar integral</p>
+            <p style="margin-top: 5px; font-size: 0.8em; opacity: 0.8;">Ituzaingó Sur, Buenos Aires</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll para los links de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Manejo del formulario de contacto
+        document.getElementById('formContacto').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Karina te contactará pronto para coordinar tu sesión.');
+            this.reset();
+        });
+
+        // Cambio de color del header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(45, 90, 77, 0.95)';
+            } else {
+                header.style.background = 'var(--verde-oscuro)';
+            }
+        });
+
+        // Click en teléfono para llamar (en dispositivos móviles)
+        document.querySelector('.fa-phone').closest('p').addEventListener('click', function() {
+            window.open('tel:+541168589546');
+        });
+
+        // Click en email para enviar correo
+        document.querySelector('.fa-envelope').closest('p').addEventListener('click', function() {
+            window.open('mailto:kari.zarza@gmail.com');
+        });
+    </script>
+</body>
+</html>
